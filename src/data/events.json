@@ -1,0 +1,612 @@
+[
+  {
+    "id": "rel_sparks_stove",
+    "title": "Sparks Over the Camp Stove",
+    "category": "relationship",
+    "description": "Late after shift change, {{pawnA}} and {{pawnB}} share a tin of warmed rations beside the stove. Laughter hasn't echoed inside these walls since the grid went dark.",
+    "triggers": {
+      "minDay": 1,
+      "requiresStatus": "any_pair",
+      "cooldownDays": 4,
+      "weight": 1.2
+    },
+    "choices": [
+      {
+        "id": "encourage_spark",
+        "label": "Give them quiet space together",
+        "preview": "+18 Affinity, +12 Trust, Partners if close, +8 Morale",
+        "outcomeText": "{{pawnA}} and {{pawnB}} stayed up talking until dawn. Something real took root between them.",
+        "effects": {
+          "affinityDelta": 18,
+          "trustDelta": 12,
+          "setRelationshipStatus": "partner",
+          "moraleDelta": 8,
+          "memoryLabel": "Found warmth together by the stove",
+          "memoryMoodDelta": 8,
+          "memoryHours": 36
+        }
+      },
+      {
+        "id": "share_round",
+        "label": "Turn it into a full-camp supper (-2 Food)",
+        "preview": "-2 Food, +10 Affinity, +10 Morale across camp",
+        "outcomeText": "Everyone gathered around the fire for a rare warm meal. Even the perimeter felt less lonely.",
+        "requiresResource": { "food": 2 },
+        "effects": {
+          "resources": { "food": -2 },
+          "affinityDelta": 10,
+          "trustDelta": 8,
+          "moraleDelta": 10,
+          "memoryLabel": "Shared a hot meal with the crew",
+          "memoryMoodDelta": 6,
+          "memoryHours": 24
+        }
+      },
+      {
+        "id": "keep_strict_watch",
+        "label": "Remind them to keep watch tight",
+        "preview": "+8 Trust, -4 Threat, slight tension",
+        "outcomeText": "They nodded and returned to perimeter checks early. Discipline held, though the moment faded.",
+        "effects": {
+          "trustDelta": 8,
+          "affinityDelta": -4,
+          "threatDelta": -4
+        }
+      }
+    ]
+  },
+  {
+    "id": "rel_midnight_watch",
+    "title": "Midnight Watch Confession",
+    "category": "relationship",
+    "description": "Rain taps against the corrugated roof while {{pawnA}} and {{pawnB}} share the 02:00 lookout rotation. {{pawnA}} admits they're terrified of losing the people left inside.",
+    "triggers": {
+      "minDay": 1,
+      "requiresStatus": "friend",
+      "cooldownDays": 5,
+      "weight": 1.3
+    },
+    "choices": [
+      {
+        "id": "promise_each_other",
+        "label": "Swear to watch each other's backs",
+        "preview": "+16 Affinity, +18 Trust, become Partners",
+        "outcomeText": "{{pawnA}} and {{pawnB}} clasped hands in the dark. From tonight on, they face the dead side by side.",
+        "effects": {
+          "affinityDelta": 16,
+          "trustDelta": 18,
+          "setRelationshipStatus": "partner",
+          "moraleDelta": 10,
+          "memoryLabel": "Shared a midnight watch confession",
+          "memoryMoodDelta": 10,
+          "memoryHours": 48
+        }
+      },
+      {
+        "id": "forge_iron_pact",
+        "label": "Forge a tactical battle-buddy pact",
+        "preview": "+20 Trust, +8 Affinity, +6 Morale",
+        "outcomeText": "They mapped every blind spot around the yard together, locking in rock-solid tactical trust.",
+        "effects": {
+          "affinityDelta": 8,
+          "trustDelta": 20,
+          "moraleDelta": 6,
+          "memoryLabel": "Forged a watchtower battle pact",
+          "memoryMoodDelta": 6,
+          "memoryHours": 36
+        }
+      }
+    ]
+  },
+  {
+    "id": "rel_perimeter_argument",
+    "title": "Heated Perimeter Argument",
+    "category": "relationship",
+    "description": "Tempestuous voices flare near the stockpile. {{pawnA}} accuses {{pawnB}} of wasting nails on the wrong barricade while rations are thinning.",
+    "triggers": {
+      "minDay": 2,
+      "requiresStatus": "any_pair",
+      "cooldownDays": 5,
+      "weight": 1.0
+    },
+    "choices": [
+      {
+        "id": "mediate_calmly",
+        "label": "Step in and review the defense plan together",
+        "preview": "+8 Trust, +6 Affinity, +3 Scrap salvaged",
+        "outcomeText": "Cooler heads prevailed. Comparing notes uncovered a smarter way to brace the gate.",
+        "effects": {
+          "trustDelta": 8,
+          "affinityDelta": 6,
+          "resources": { "scrap": 3 },
+          "moraleDelta": 3
+        }
+      },
+      {
+        "id": "side_with_a",
+        "label": "Back {{pawnA}} and tighten material rationing",
+        "preview": "+4 Nails, -18 Affinity (may spark Rivalry)",
+        "outcomeText": "Supplies were saved, but {{pawnB}} stalked off muttering under their breath.",
+        "effects": {
+          "resources": { "nails": 4 },
+          "affinityDelta": -18,
+          "trustDelta": -8,
+          "setRelationshipStatus": "rival",
+          "moraleDelta": -4,
+          "memoryLabel": "Bitter argument over camp supplies",
+          "memoryMoodDelta": -6,
+          "memoryHours": 24
+        }
+      },
+      {
+        "id": "let_them_vent",
+        "label": "Let them blow off steam and split shifts",
+        "preview": "-6 Affinity, -5 Morale, avoids lasting feud",
+        "outcomeText": "Both cooled down after a tense hour apart. Not warm, but the walls stayed manned.",
+        "effects": {
+          "affinityDelta": -6,
+          "moraleDelta": -5
+        }
+      }
+    ]
+  },
+  {
+    "id": "rel_rivals_truce",
+    "title": "Rivals at the Barricade",
+    "category": "relationship",
+    "description": "A heavy timber beam slips while patching the perimeter. {{pawnA}} lunges to catch it before it pins {{pawnB}}, leaving both rivals breathing hard inches apart.",
+    "triggers": {
+      "minDay": 2,
+      "requiresStatus": "rival",
+      "cooldownDays": 6,
+      "weight": 1.6
+    },
+    "choices": [
+      {
+        "id": "bury_hatchet",
+        "label": "Call a truce over canteen coffee",
+        "preview": "Ends Rivalry -> Friend, +28 Affinity, +16 Trust",
+        "outcomeText": "{{pawnB}} offered a rough handshake. Old grudges don't survive someone saving your ribs.",
+        "effects": {
+          "affinityDelta": 28,
+          "trustDelta": 16,
+          "setRelationshipStatus": "friend",
+          "moraleDelta": 8,
+          "memoryLabel": "Buried an old grudge at the wall",
+          "memoryMoodDelta": 8,
+          "memoryHours": 36
+        }
+      },
+      {
+        "id": "stay_competitive",
+        "label": "Keep the competitive edge sharp",
+        "preview": "+10 Trust, +6 Wood worked, stays Rival",
+        "outcomeText": "Neither apologized, yet both worked twice as fast to outdo the other.",
+        "effects": {
+          "trustDelta": 10,
+          "resources": { "wood": 6 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "rel_partner_keepsake",
+    "title": "Old-World Keepsake",
+    "category": "relationship",
+    "description": "While sorting scavenged crates, {{pawnA}} finds a battered brass locket and slips it into {{pawnB}}'s palm with a quiet smile.",
+    "triggers": {
+      "minDay": 2,
+      "requiresStatus": "partner",
+      "cooldownDays": 5,
+      "weight": 1.2
+    },
+    "choices": [
+      {
+        "id": "cherish_moment",
+        "label": "Treasure it together",
+        "preview": "+12 Affinity, +10 Trust, +14 Morale",
+        "outcomeText": "A small piece of the world before the collapse now anchors their hope for tomorrow.",
+        "effects": {
+          "affinityDelta": 12,
+          "trustDelta": 10,
+          "moraleDelta": 14,
+          "memoryLabel": "Gifted an old-world keepsake",
+          "memoryMoodDelta": 12,
+          "memoryHours": 48
+        }
+      },
+      {
+        "id": "trade_brass_parts",
+        "label": "Keep the chain, salvage the brass casing",
+        "preview": "+5 Scrap, +6 Affinity, +6 Morale",
+        "outcomeText": "Practical and tender—they kept the chain and turned the brass hinge into rifle shims.",
+        "effects": {
+          "resources": { "scrap": 5 },
+          "affinityDelta": 6,
+          "moraleDelta": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "hero_asher_ambush_spot",
+    "title": "Asher Spots an Ambush",
+    "category": "hero",
+    "description": "{{hero}} freezes on the roof lip, binoculars raised. Half a block out, a cluster of runners is flanking a silent alley right toward the compound's blind corner.",
+    "triggers": {
+      "minDay": 1,
+      "requiresHeroId": "asher",
+      "minNoiseHeat": 22,
+      "cooldownDays": 4,
+      "weight": 1.5
+    },
+    "choices": [
+      {
+        "id": "counter_ambush",
+        "label": "Let Asher lead a crisp counter-sweep (-4 Ammo)",
+        "preview": "-4 Ammo, -18 Threat, +8 Scrap, +10 Morale",
+        "outcomeText": "{{hero}} dropped the lead runners before they could shriek. The crew cleared the alley and recovered dropped packs.",
+        "requiresResource": { "ammo": 4 },
+        "effects": {
+          "resources": { "ammo": -4, "scrap": 8, "food": 3 },
+          "threatDelta": -18,
+          "moraleDelta": 10,
+          "trustDelta": 10,
+          "memoryLabel": "Asher spotted an ambush in time",
+          "memoryMoodDelta": 8,
+          "memoryHours": 36
+        }
+      },
+      {
+        "id": "silent_decoy",
+        "label": "Rig a tin-can noise decoy down the street",
+        "preview": "-14 Threat, +6 Trust, zero ammo spent",
+        "outcomeText": "{{hero}} tossed a weighted rattle two blocks east. The flanking pack drifted harmlessly into the dark.",
+        "effects": {
+          "threatDelta": -14,
+          "trustDelta": 6,
+          "moraleDelta": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "hero_asher_campfire_checkin",
+    "title": "Campfire Check-In with Asher",
+    "category": "hero",
+    "description": "Before turning in, {{hero}} makes the rounds checking bootlaces, magazine springs, and quiet nerves. He sits beside {{pawnB}} and pours half his mug of boiled pine tea.",
+    "triggers": {
+      "minDay": 1,
+      "requiresHeroId": "asher",
+      "cooldownDays": 4,
+      "weight": 1.3
+    },
+    "choices": [
+      {
+        "id": "steady_the_crew",
+        "label": "Share stories of roads survived",
+        "preview": "+12 Colony Morale, +12 Trust, +10 Affinity",
+        "outcomeText": "{{hero}}'s steady cadence calmed everyone's pulse. People slept deeper knowing he was on the roster.",
+        "effects": {
+          "moraleDelta": 12,
+          "trustDelta": 12,
+          "affinityDelta": 10,
+          "memoryLabel": "Steadied by Asher's campfire check-in",
+          "memoryMoodDelta": 10,
+          "memoryHours": 48
+        }
+      },
+      {
+        "id": "drill_reloads",
+        "label": "Run silent reload & barricade drills",
+        "preview": "+6 Ammo scavenged from old clips, +14 Trust",
+        "outcomeText": "Asher showed {{pawnB}} how to clear jams in pitch darkness and repacked loose rounds into usable mags.",
+        "effects": {
+          "resources": { "ammo": 6 },
+          "trustDelta": 14,
+          "moraleDelta": 5
+        }
+      }
+    ]
+  },
+  {
+    "id": "hero_asher_gate_stand",
+    "title": "Asher's Stand at the Gate",
+    "category": "hero",
+    "description": "Groans swell outside the perimeter fence as wandering infected test the south gate. {{hero}} shoulders his rifle and steps directly between the latch and the yard.",
+    "triggers": {
+      "minDay": 2,
+      "requiresHeroId": "asher",
+      "minNoiseHeat": 42,
+      "cooldownDays": 5,
+      "weight": 1.4
+    },
+    "choices": [
+      {
+        "id": "hold_the_line",
+        "label": "Stand shoulder-to-shoulder with Asher (-5 Ammo)",
+        "preview": "-5 Ammo, -24 Threat, +15 Trust, +10 Morale",
+        "outcomeText": "Controlled bursts shattered the vanguard. Seeing {{hero}} refuse to yield electrified the entire compound.",
+        "requiresResource": { "ammo": 5 },
+        "effects": {
+          "resources": { "ammo": -5 },
+          "threatDelta": -24,
+          "trustDelta": 15,
+          "affinityDelta": 8,
+          "moraleDelta": 10,
+          "memoryLabel": "Held the gate beside Asher",
+          "memoryMoodDelta": 10,
+          "memoryHours": 48
+        }
+      },
+      {
+        "id": "brace_and_wait",
+        "label": "Wedge extra timber against the gate (-4 Wood)",
+        "preview": "-4 Wood, -12 Threat, +6 Trust, quiet hold",
+        "outcomeText": "Asher wedged cross-beams cleanly in silence until the stragglers lost interest and shuffled on.",
+        "requiresResource": { "wood": 4 },
+        "effects": {
+          "resources": { "wood": -4 },
+          "threatDelta": -12,
+          "trustDelta": 6
+        }
+      }
+    ]
+  },
+  {
+    "id": "hero_asher_rescue_signal",
+    "title": "Lone Nomad Flare on the Ridge",
+    "category": "hero",
+    "description": "An amber flare arcs over the rail yard—old search-and-rescue discipline. Through binoculars, a lone rifleman named Asher Vance is signaling clean corridors before dark.",
+    "triggers": {
+      "minDay": 2,
+      "forbidsHeroId": "asher",
+      "cooldownDays": 10,
+      "weight": 1.2
+    },
+    "choices": [
+      {
+        "id": "welcome_asher",
+        "label": "Open the gate and recruit Asher Vance",
+        "preview": "Recruits Hero: Asher (Hardened, Sharp-Eyed, Protector)",
+        "outcomeText": "Asher checked the perimeter twice before stepping inside. 'Solid walls,' he said. 'Let's keep them standing.'",
+        "effects": {
+          "recruitSurvivor": "asher",
+          "moraleDelta": 10,
+          "memoryLabel": "Welcomed nomad veteran Asher",
+          "memoryMoodDelta": 8,
+          "memoryHours": 48
+        }
+      },
+      {
+        "id": "trade_intel_only",
+        "label": "Signal back and trade cache coordinates",
+        "preview": "+10 Ammo, +6 Meds/Bandages, Asher moves on",
+        "outcomeText": "He left a sealed ammo box at the dead drop and vanished into the dusk.",
+        "effects": {
+          "resources": { "ammo": 10, "bandages": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "pop_radio_signal",
+    "title": "Radio Signal: Unknown Scavenger",
+    "category": "population",
+    "description": "Static cracks across the hand-crank transceiver. A hoarse voice asks for shelter coordinates—claims they've got tools and know how to patch engines, though their tone sounds jumpy.",
+    "triggers": {
+      "minDay": 2,
+      "cooldownDays": 4,
+      "weight": 1.3
+    },
+    "choices": [
+      {
+        "id": "vet_and_recruit",
+        "label": "Vet at the gate and admit them",
+        "preview": "Recruits new Survivor (chance of hidden negative trait or light wound)",
+        "outcomeText": "After checking for bites at the gate, you let the newcomer in. More hands for the walls—and another mouth to feed.",
+        "effects": {
+          "recruitSurvivor": "risky",
+          "threatDelta": 6,
+          "moraleDelta": 4
+        }
+      },
+      {
+        "id": "trade_supplies_broadcast",
+        "label": "Exchange radio intel without giving location",
+        "preview": "+6 Scrap, +4 Food, zero risk",
+        "outcomeText": "You traded directions to a dry culvert for notes on an unlocked utility van nearby.",
+        "effects": {
+          "resources": { "scrap": 6, "food": 4 }
+        }
+      },
+      {
+        "id": "stay_radio_silent",
+        "label": "Maintain strict radio silence",
+        "preview": "-6 Threat, keeps compound hidden",
+        "outcomeText": "You clicked the dial off. Safety first—the fewer voices who know your address, the better.",
+        "effects": {
+          "threatDelta": -6
+        }
+      }
+    ]
+  },
+  {
+    "id": "pop_wandering_family",
+    "title": "Knock at the Gate: Wandering Family",
+    "category": "population",
+    "description": "Two sharp knocks rattle the outer barricade at dusk. A weary parent stands clutching a quiet child wrapped in a wool coat, asking for one safe roof behind real walls.",
+    "triggers": {
+      "minDay": 3,
+      "cooldownDays": 7,
+      "weight": 1.1
+    },
+    "choices": [
+      {
+        "id": "take_family_in",
+        "label": "Open the gate and shelter them both (-3 Food)",
+        "preview": "-3 Food, +1 Adult Survivor, +1 Dependent Child, +14 Hope/Morale",
+        "outcomeText": "The yard warmed the moment they stepped inside. Having a child safe behind the walls reminded everyone what they're fighting for.",
+        "requiresResource": { "food": 3 },
+        "effects": {
+          "resources": { "food": -3 },
+          "recruitSurvivor": "family_pair",
+          "moraleDelta": 14,
+          "memoryLabel": "Sheltered a wandering family",
+          "memoryMoodDelta": 12,
+          "memoryHours": 48
+        }
+      },
+      {
+        "id": "give_road_pack",
+        "label": "Give them food & water for the road (-3 Food, -2 Water)",
+        "preview": "-3 Food, -2 Water, +6 Morale, +4 Seeds gifted in thanks",
+        "outcomeText": "They pressed a packet of heirloom garden seeds into your hand before heading toward the ridge.",
+        "requiresResource": { "food": 3, "water": 2 },
+        "effects": {
+          "resources": { "food": -3, "water": -2, "seeds": 4 },
+          "moraleDelta": 6
+        }
+      },
+      {
+        "id": "turn_away",
+        "label": "Turn them away—rations are too tight",
+        "preview": "-10 Colony Morale, preserves food",
+        "outcomeText": "Nobody met each other's eyes at supper. The silence hung heavy over the compound.",
+        "effects": {
+          "moraleDelta": -10,
+          "memoryLabel": "Turned away a family at the gate",
+          "memoryMoodDelta": -8,
+          "memoryHours": 36
+        }
+      }
+    ]
+  },
+  {
+    "id": "pop_injured_scavenger",
+    "title": "Injured Scavenger Begging for Meds",
+    "category": "population",
+    "description": "A limping courier collapses just outside the barbed perimeter with a clean shrapnel gash—not a bite—clutching a canvas satchel and pleading for antibiotics.",
+    "triggers": {
+      "minDay": 2,
+      "cooldownDays": 5,
+      "weight": 1.15
+    },
+    "choices": [
+      {
+        "id": "treat_and_recruit",
+        "label": "Spend Meds & bring them inside (-1 Meds)",
+        "preview": "-1 Meds, recruits vetted Survivor, +6 Ammo from satchel",
+        "outcomeText": "The infection broke by morning. Grateful and sharp, the courier asked to earn their bunk.",
+        "requiresResource": { "meds": 1 },
+        "effects": {
+          "resources": { "meds": -1, "ammo": 6 },
+          "recruitSurvivor": "vetted",
+          "moraleDelta": 8
+        }
+      },
+      {
+        "id": "patch_with_bandage",
+        "label": "Toss bandages and trade for their satchel (-2 Bandages)",
+        "preview": "-2 Bandages, +8 Scrap, +4 Nails, +3 Fuel",
+        "outcomeText": "They wrapped the wound tight, left the heavy salvage pack by the post, and limped down the avenue.",
+        "requiresResource": { "bandages": 2 },
+        "effects": {
+          "resources": { "bandages": -2, "scrap": 8, "nails": 4, "fuel": 3 }
+        }
+      },
+      {
+        "id": "leave_outside",
+        "label": "Keep the gate bolted",
+        "preview": "-6 Morale, saves medical stores",
+        "outcomeText": "By sunrise the curb was empty except for a dark smear on the asphalt.",
+        "effects": {
+          "moraleDelta": -6
+        }
+      }
+    ]
+  },
+  {
+    "id": "pop_newborn_milestone",
+    "title": "New Life in the Shelter",
+    "category": "population",
+    "description": "After days of warmth, steady rations, and quiet nights behind secured walls, {{pawnA}} and {{pawnB}} welcome a healthy newborn into the compound. A cry of new life breaks the hush of the dead city.",
+    "triggers": {
+      "minDay": 2,
+      "requiresStatus": "partner",
+      "requiresFamilyReady": true,
+      "cooldownDays": 6,
+      "weight": 5.0
+    },
+    "choices": [
+      {
+        "id": "celebrate_birth",
+        "label": "Welcome the newest member of the colony",
+        "preview": "+1 Dependent Child, +20 Colony Hope/Morale, +20 Partner Affinity",
+        "outcomeText": "Everyone took turns standing extra watch so {{pawnA}} and {{pawnB}} could rest. For the first time, this place feels like a future.",
+        "effects": {
+          "recruitSurvivor": "dependent_child",
+          "moraleDelta": 20,
+          "affinityDelta": 20,
+          "trustDelta": 15,
+          "memoryLabel": "Welcomed new life in the shelter",
+          "memoryMoodDelta": 16,
+          "memoryHours": 72
+        }
+      },
+      {
+        "id": "fortify_nursery",
+        "label": "Fortify the shelter nursery immediately (-4 Wood)",
+        "preview": "-4 Wood, +1 Dependent Child, +18 Morale, -10 Threat",
+        "outcomeText": "Sound-dampening planks went up around the inner bunkroom so the baby's cries stay unheard beyond the walls.",
+        "requiresResource": { "wood": 4 },
+        "effects": {
+          "resources": { "wood": -4 },
+          "recruitSurvivor": "dependent_child",
+          "moraleDelta": 18,
+          "affinityDelta": 18,
+          "trustDelta": 18,
+          "threatDelta": -10,
+          "memoryLabel": "Built a quiet nursery for new life",
+          "memoryMoodDelta": 16,
+          "memoryHours": 72
+        }
+      }
+    ]
+  },
+  {
+    "id": "surv_noise_stragglers",
+    "title": "Echoes Draw Stragglers",
+    "category": "survival",
+    "description": "Recent scavenging runs echoed across the avenues. {{pawnA}} spots half a dozen shamblers pawing an overturned delivery van 90 meters from your outer fence.",
+    "triggers": {
+      "minDay": 2,
+      "minNoiseHeat": 45,
+      "cooldownDays": 4,
+      "weight": 1.1
+    },
+    "choices": [
+      {
+        "id": "clear_and_loot_van",
+        "label": "Clear them quietly and strip the van (-3 Ammo)",
+        "preview": "-3 Ammo, -12 Threat, +6 Food, +4 Fuel",
+        "outcomeText": "Short, clean shots ended the pack before they could groan louder—and the delivery van still held sealed crates.",
+        "requiresResource": { "ammo": 3 },
+        "effects": {
+          "resources": { "ammo": -3, "food": 6, "fuel": 4 },
+          "threatDelta": -12
+        }
+      },
+      {
+        "id": "blackout_lockdown",
+        "label": "Douse lights and hold silent lockdown",
+        "preview": "-16 Threat, -3 Morale",
+        "outcomeText": "The compound went dark and silent for two tense hours until the pack wandered back toward downtown.",
+        "effects": {
+          "threatDelta": -16,
+          "moraleDelta": -3
+        }
+      }
+    ]
+  }
+]
